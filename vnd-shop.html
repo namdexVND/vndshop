@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VND Shop – Mua sắm online giá tốt</title>
+<style>
+:root{--p:#d0021b;--p2:#ff3d4f;--ink:#1d1d1f;--mut:#76767c;--bg:#f4f4f6;--line:#ececf0;--g:linear-gradient(135deg,#c30019,#ff3d4f);--sh:0 8px 24px -8px rgba(208,2,27,.55)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"Segoe UI",Roboto,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:76px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i.s{width:16px;height:16px}.i.l{width:64px;height:64px;stroke-width:1.3}
+
+/* ---------- Nút ---------- */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:999px;font-weight:700;letter-spacing:.2px;transition:transform .15s,box-shadow .2s}
+.btn:active{transform:scale(.96)}
+.btn.p{background:var(--g);color:#fff;box-shadow:var(--sh),inset 0 1px 0 #ffffff55}
+.btn.p::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,#ffffff66,transparent);transform:skewX(-20deg);transition:left .6s}
+.btn.p:hover::after{left:130%}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 14px 28px -8px rgba(208,2,27,.65),inset 0 1px 0 #ffffff55}
+.btn.w{background:#fff;color:var(--p);box-shadow:0 8px 20px -8px #0005}
+.btn.o{border:1.5px solid var(--p);color:var(--p);background:#fff}
+.btn.o:hover{background:var(--g);color:#fff;border-color:transparent;box-shadow:var(--sh)}
+.btn.big{padding:15px 30px;font-size:16px}
+.round{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#ffffff26;backdrop-filter:blur(6px);color:#fff;position:relative;transition:.2s}
+.round:hover{background:#ffffff45;transform:translateY(-2px)}
+.round b{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;border-radius:10px;background:#ffd60a;color:#7a0010;font-size:11px;display:grid;place-items:center;padding:0 4px}
+
+/* ---------- Header ---------- */
+header{background:var(--g);color:#fff;position:sticky;top:0;z-index:30;padding:calc(env(safe-area-inset-top) + 10px) 14px 12px;box-shadow:0 6px 20px -10px #0008}
+.hw{max-width:1240px;margin:auto;display:grid;grid-template-columns:1fr auto;gap:10px 12px;align-items:center}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;letter-spacing:-.5px}
+.logo i{width:36px;height:36px;border-radius:11px;background:#fff;color:var(--p);display:grid;place-items:center;font-style:normal;font-size:21px;box-shadow:0 4px 12px #0003}
+.logo em{font-style:normal;font-weight:500;opacity:.85}
+.acts{display:flex;gap:8px}.acts .pc{display:none}
+.search{grid-column:1/-1;display:flex;background:#fff;border-radius:999px;padding:4px;box-shadow:0 6px 18px -8px #0006}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:0 14px;font-size:15px;background:none}
+.search .btn{padding:9px 20px}
+.pcnav{display:none}
+
+/* ---------- Layout chung ---------- */
+main{max-width:1240px;margin:auto;padding:14px}
+.hero{display:grid;gap:12px}
+.side-cats{display:none}
+.banner{border-radius:20px;padding:26px 22px;color:#fff;background:linear-gradient(125deg,#1b1464,#5b2bd6 55%,#ff3d7f);position:relative;overflow:hidden;min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px}
+.banner h1{font-size:30px;line-height:1.08;max-width:70%}
+.banner p{opacity:.9;font-size:14px;max-width:66%}
+.banner .o1,.banner .o2{position:absolute;border-radius:50%}
+.banner .o1{width:240px;height:240px;right:-60px;top:-50px;background:#ffffff1c}
+.banner .o2{width:140px;height:140px;right:50px;bottom:-60px;background:#ffd60a55}
+.banner .tagbig{position:absolute;right:18px;top:50%;transform:translateY(-50%) rotate(-6deg);background:#ffd60a;color:#7a0010;font-weight:900;font-size:34px;line-height:1;padding:14px 16px;border-radius:18px;text-align:center;box-shadow:0 12px 26px -8px #0007}
+.banner .tagbig small{display:block;font-size:12px;font-weight:700;letter-spacing:1px}
+.mini{display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{display:flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;background:#fff;font-weight:600;font-size:14px;white-space:nowrap;box-shadow:0 2px 8px -4px #0004;transition:.2s}
+.chip.on{background:var(--g);color:#fff;box-shadow:var(--sh)}
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.perk{background:#fff;border-radius:14px;padding:12px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.perk .i{width:38px;height:38px;padding:9px;border-radius:12px;background:#fff0f1;color:var(--p)}
+.perk small{display:block;color:var(--mut);font-weight:400;font-size:11px}
+.sec{background:#fff;border-radius:20px;margin-bottom:14px;overflow:hidden}
+.sh{display:flex;align-items:center;gap:10px;padding:16px 16px 4px;font-weight:800;font-size:17px}
+.sh .i{color:var(--p)}
+.cd{display:flex;gap:4px;margin-left:4px}.cd span{background:#1d1d1f;color:#fff;border-radius:7px;min-width:28px;text-align:center;padding:4px 0;font-size:13px;font-weight:700}
+.flash .sh{color:var(--p)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.hs{display:flex;gap:10px;overflow-x:auto;padding:12px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}.hs .card{flex:0 0 168px;scroll-snap-align:start}
+
+/* ---------- Thẻ sản phẩm ---------- */
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.25s;position:relative}
+.pic{aspect-ratio:1/.86;display:grid;place-items:center;position:relative;color:#fff;overflow:hidden}
+.pic::before,.pic::after{content:"";position:absolute;border-radius:50%;background:#ffffff26}
+.pic::before{width:70%;aspect-ratio:1;right:-20%;top:-25%}
+.pic::after{width:45%;aspect-ratio:1;left:-12%;bottom:-18%}
+.pic .i{position:relative;z-index:1;filter:drop-shadow(0 8px 10px #0003)}
+.off{position:absolute;top:10px;left:10px;z-index:2;background:#ffd60a;color:#7a0010;font-weight:800;font-size:12px;padding:3px 9px;border-radius:999px}
+.hot{position:absolute;top:10px;right:10px;z-index:2;background:#1d1d1f;color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;letter-spacing:.5px}
+.inf{padding:11px;display:flex;flex-direction:column;gap:7px;flex:1}
+.nm{font-size:13.5px;line-height:1.3;height:35px;overflow:hidden;font-weight:500}
+.pr{color:var(--p);font-weight:800;font-size:17px}
+.pr s{color:#aaa;font-size:11.5px;font-weight:400;margin-left:5px}
+.mt{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mut)}
+.mt .st{fill:#ffb400;stroke:#ffb400;width:13px;height:13px}.mt span:last-child{margin-left:auto}
+.add{margin-top:auto;padding:10px;font-size:13.5px}
+.bar{height:17px;border-radius:9px;background:#ffd5da;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--g)}
+.bar em{position:absolute;inset:0;font-style:normal;text-align:center;line-height:17px;font-size:10px;color:#fff;font-weight:700}
+.empty{grid-column:1/-1;text-align:center;padding:44px;color:var(--mut)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:22px 16px 10px;line-height:1.8}
+
+/* ---------- Giỏ hàng ---------- */
+.ov{position:fixed;inset:0;background:#0007;backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.3s;z-index:60}
+.ov.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;z-index:61;background:#fff;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1);left:0;right:0;bottom:0;max-height:82vh;border-radius:24px 24px 0 0;transform:translateY(105%)}
+.dr.on{transform:none}
+.dh{display:flex;align-items:center;padding:16px 18px;font-weight:800;font-size:18px;border-bottom:1px solid var(--line)}
+.dh button{margin-left:auto;width:36px;height:36px;border-radius:50%;background:#f2f2f5;display:grid;place-items:center}
+.dl{flex:1;overflow:auto;padding:8px 18px}
+.ci{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci .t{width:58px;height:58px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none}
+.ci .t .i{width:30px;height:30px}
+.ci .d{flex:1;min-width:0;font-size:13.5px}.ci .d b{display:block;color:var(--p);margin-top:3px}
+.q{display:flex;align-items:center;background:#f2f2f5;border-radius:999px}
+.q button{width:30px;height:30px;font-size:18px;font-weight:700}.q span{min-width:20px;text-align:center;font-weight:700;font-size:14px}
+.df{padding:14px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.df div{display:flex;justify-content:space-between;margin-bottom:12px;font-weight:700}.df div b{color:var(--p);font-size:20px}
+.df .btn{width:100%}
+
+/* ---------- Thanh dưới (điện thoại) ---------- */
+.tab{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;background:#ffffffee;backdrop-filter:blur(14px);border-radius:22px;display:grid;grid-template-columns:repeat(4,1fr);padding:6px;box-shadow:0 12px 32px -10px #000a}
+.tab button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border-radius:16px;font-size:11px;font-weight:600;color:var(--mut);position:relative}
+.tab button.on{color:var(--p);background:#fff0f1}
+.tab b{position:absolute;top:2px;left:55%;background:var(--p);color:#fff;font-size:10px;border-radius:9px;min-width:17px;height:17px;display:grid;place-items:center}
+#toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,30px);background:#1d1d1f;color:#fff;padding:11px 18px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:.3s;z-index:90;display:flex;gap:8px;align-items:center;max-width:90vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* =========== GIAO DIỆN PC =========== */
+@media(min-width:960px){
+ body{padding-bottom:0}
+ .tab{display:none}
+ header{padding:0}
+ .pcnav{display:flex;max-width:1240px;margin:auto;padding:8px 20px;font-size:12.5px;gap:20px;opacity:.92;border-bottom:1px solid #ffffff2a}
+ .pcnav span:last-child{margin-left:auto}
+ .hw{padding:14px 20px 18px;grid-template-columns:auto 1fr auto;gap:36px}
+ .logo{font-size:30px}.logo i{width:46px;height:46px;font-size:27px;border-radius:14px}
+ .search{grid-column:auto;order:0;padding:5px;max-width:760px}
+ .search input{font-size:15.5px;padding:0 20px}.search .btn{padding:11px 32px}
+ .acts{gap:10px}.acts .pc{display:inline-flex;align-items:center;gap:8px;background:#ffffff26;color:#fff;padding:0 18px;height:42px;border-radius:999px;font-weight:600;font-size:14px;transition:.2s}
+ .acts .pc:hover{background:#ffffff45}
+ main{padding:20px}
+ .hero{grid-template-columns:250px 1fr 270px;gap:14px}
+ .side-cats{display:block;background:#fff;border-radius:20px;padding:10px}
+ .side-cats h3{padding:10px 12px 6px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}
+ .side-cats button{width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;font-weight:600;font-size:14.5px;text-align:left;transition:.2s}
+ .side-cats button .i{color:var(--p)}
+ .side-cats button:hover{background:#fff0f1;transform:translateX(4px)}
+ .side-cats button.on{background:var(--g);color:#fff;box-shadow:var(--sh)}.side-cats button.on .i{color:#fff}
+ .banner{min-height:380px;padding:46px;gap:18px}
+ .banner h1{font-size:50px;max-width:62%}.banner p{font-size:16px;max-width:55%}
+ .banner .o1{width:420px;height:420px}.banner .o2{width:230px;height:230px}
+ .banner .tagbig{font-size:64px;right:50px;padding:24px 28px;border-radius:28px}.banner .tagbig small{font-size:15px}
+ .mini{display:grid;gap:14px}
+ .mini div{border-radius:20px;padding:22px;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:6px;font-weight:800;font-size:19px;position:relative;overflow:hidden}
+ .mini div:nth-child(1){background:linear-gradient(135deg,#0f9b8e,#3ddc97)}.mini div:nth-child(2){background:linear-gradient(135deg,#ff8a00,#ff4e50)}
+ .mini small{font-weight:500;font-size:13px;opacity:.92}.mini .i{width:56px;height:56px;position:absolute;right:14px;bottom:10px;opacity:.28;stroke-width:1.2}
+ .chips{display:none}
+ .perks{grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+ .perk{padding:16px 18px;font-size:14.5px;transition:.25s}.perk:hover{transform:translateY(-3px);box-shadow:0 12px 24px -12px #0004}
+ .sh{padding:22px 24px 6px;font-size:20px}
+ .grid{grid-template-columns:repeat(5,1fr);gap:14px;padding:16px 20px 22px}
+ .hs{display:grid;grid-template-columns:repeat(6,1fr);overflow:visible;gap:14px;padding:16px 20px 22px}.hs .card{flex:auto}
+ .card:hover{transform:translateY(-6px);box-shadow:0 20px 36px -16px #0005;border-color:#ffb3bb}
+ .pic .i.l{width:84px;height:84px;transition:.35s}.card:hover .pic .i.l{transform:scale(1.14) rotate(-4deg)}
+ .inf{padding:14px;gap:8px}.nm{font-size:14px}.pr{font-size:18px}
+ /* PC: nút thêm trượt hiện khi rê chuột */
+ .add{transition:.25s}
+ /* giỏ hàng dạng ngăn kéo bên phải */
+ .dr{left:auto;top:0;right:0;bottom:0;width:440px;max-height:none;border-radius:28px 0 0 28px;transform:translateX(105%)}
+ #toast{bottom:36px}
+}
+
+/* ---------- Đăng nhập ---------- */
+.md{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:#0007;backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:.3s}
+.md.on{opacity:1;pointer-events:auto}
+.mb{background:#fff;width:100%;max-width:440px;border-radius:26px 26px 0 0;padding:24px 22px calc(22px + env(safe-area-inset-bottom));transform:translateY(40px);transition:.35s;max-height:94vh;overflow:auto;position:relative}
+.md.on .mb{transform:none}
+.mx{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:50%;background:#f2f2f5;display:grid;place-items:center}
+.mb h2{font-size:22px;letter-spacing:-.3px}.mb .sub{color:var(--mut);font-size:13.5px;margin-top:4px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#f2f2f5;border-radius:999px;padding:4px;margin:16px 0 18px}
+.seg button{padding:10px;border-radius:999px;font-weight:700;font-size:14px;color:var(--mut);transition:.2s}
+.seg button.on{background:#fff;color:var(--p);box-shadow:0 4px 12px -4px #0004}
+.fld{position:relative;margin-bottom:12px}
+.fld .i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mut);width:20px;height:20px}
+.fld input{width:100%;padding:14px 14px 14px 44px;border:1.5px solid var(--line);border-radius:14px;font-size:15px;outline:0;background:#fafafc;transition:.2s}
+.fld input:focus{border-color:var(--p);background:#fff;box-shadow:0 0 0 4px #d0021b1a}
+.err{color:var(--p);font-size:13px;min-height:18px;margin:-2px 0 8px}
+.mb .btn.big{width:100%}
+.or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:12.5px;margin:16px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:13px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-weight:700;font-size:15px;transition:.2s}
+.gbtn:hover{border-color:#cfd3dc;box-shadow:0 8px 20px -10px #0006;transform:translateY(-2px)}
+.gbtn:active{transform:scale(.97)}
+.gbtn svg{width:22px;height:22px}
+.av{width:78px;height:78px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:32px;font-weight:800;margin:6px auto 12px;box-shadow:var(--sh)}
+.pf{text-align:center;padding-top:10px}.pf .btn{margin-top:20px;width:100%}
+@media(min-width:960px){.md{align-items:center}.mb{border-radius:28px;padding:34px}}
+
+.lnk{color:var(--p);font-size:13.5px;font-weight:600}
+.lnk:hover{text-decoration:underline}
+.err.ok{color:#0a8f4e}
+.btn[disabled]{opacity:.7;pointer-events:none}
+.pf .prov{display:inline-block;margin-top:10px;background:#f2f2f5;border-radius:999px;padding:5px 12px;font-size:12px;color:var(--mut)}
+.pf .btn+.btn{margin-top:10px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.500" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.500" width="7.5" height="7.5" rx="2"/><rect x="13.500" y="13.500" width="7.5" height="7.5" rx="2"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="truck" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8"/><circle cx="6.500" cy="17.500" r="1.800"/><circle cx="17" cy="17.500" r="1.800"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.500 8 8 9 4.500-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="m8 5-4 4 4 4"/></symbol>
+<symbol id="card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 3 2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.9z"/></symbol>
+<symbol id="gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-3 0-4-4-1.500-4S12 8 12 8zm0 0c3 0 4-4 1.500-4S12 8 12 8z"/></symbol>
+<symbol id="c-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.500"/><path d="M11 18.500h2"/></symbol>
+<symbol id="c-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.500"/><path d="M2 20h20"/></symbol>
+<symbol id="c-shirt" viewBox="0 0 24 24"><path d="M8 3 3 6l2 4 3-1v12h8V9l3 1 2-4-5-3a4 4 0 0 1-8 0z"/></symbol>
+<symbol id="c-shoe" viewBox="0 0 24 24"><path d="M2 17v-4c3 0 4-1 5-3l2 1c1 1 3 2 5 2 4 0 7 1 8 4v2z"/><path d="M9 14l1.500-2M12 15l1.500-2"/></symbol>
+<symbol id="c-sofa" viewBox="0 0 24 24"><path d="M4 12V9a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M2 12a2 2 0 0 1 4 0v3h12v-3a2 2 0 0 1 4 0v6H2z"/><path d="M5 18v2M19 18v2"/></symbol>
+<symbol id="c-spark" viewBox="0 0 24 24"><path d="m12 3 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 3v3M17.500 4.500h3"/></symbol>
+<symbol id="c-pad" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5.500"/><path d="M7 10v5M4.500 12.500h5"/><circle cx="16" cy="11.500" r="1"/><circle cx="18.500" cy="14" r="1"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 8l4 4-4 4M20 12H9"/></symbol>
+</defs></svg>
+
+<header>
+ <div class="pcnav"><span>Hotline 1900 8888</span><span>Tải ứng dụng VND Shop</span><span>Hỗ trợ &nbsp;·&nbsp; Đăng ký &nbsp;·&nbsp; Đăng nhập</span></div>
+ <div class="hw">
+  <a class="logo" href="#"><i>₫</i><span>VND<em>Shop</em></span></a>
+  <div class="acts">
+   <button class="pc" onclick="openAuth()"><svg class="i s"><use href="#user"/></svg><span class="accl">Tài khoản</span></button>
+   <button class="round" onclick="drawer(true)" aria-label="Giỏ hàng"><svg class="i"><use href="#cart"/></svg><b class="cc">0</b></button>
+  </div>
+  <div class="search"><input id="q" placeholder="Tìm sản phẩm, thương hiệu..." oninput="render()"><button class="btn p" onclick="render()"><svg class="i s"><use href="#search"/></svg>Tìm</button></div>
+ </div>
+</header>
+
+<main>
+ <div class="hero">
+  <nav class="side-cats" id="side"></nav>
+  <div class="banner">
+   <span class="o1"></span><span class="o2"></span>
+   <h1>Siêu Sale 12.12</h1>
+   <p>Miễn phí vận chuyển, hoàn xu 15%, voucher mỗi ngày.</p>
+   <a class="btn w" href="#sp">Mua ngay</a>
+   <div class="tagbig"><small>GIẢM ĐẾN</small>50%</div>
+  </div>
+  <div class="mini">
+   <div><svg class="i"><use href="#gift"/></svg>Voucher 100K<small>Đơn từ 299.000₫</small></div>
+   <div><svg class="i"><use href="#bolt"/></svg>Flash Sale mỗi ngày<small>0h · 9h · 12h · 21h</small></div>
+  </div>
+ </div>
+
+ <div class="chips" id="chips"></div>
+
+ <div class="perks">
+  <div class="perk"><svg class="i"><use href="#truck"/></svg><div>Giao nhanh 2h<small>Nội thành</small></div></div>
+  <div class="perk"><svg class="i"><use href="#shield"/></svg><div>Chính hãng<small>Cam kết 100%</small></div></div>
+  <div class="perk"><svg class="i"><use href="#back"/></svg><div>Đổi trả 15 ngày<small>Miễn phí</small></div></div>
+  <div class="perk"><svg class="i"><use href="#card"/></svg><div>Thanh toán an toàn<small>Nhiều hình thức</small></div></div>
+ </div>
+
+ <section class="sec flash"><div class="sh"><svg class="i"><use href="#bolt"/></svg>Flash Sale<div class="cd"><span id="h">00</span><span id="m">00</span><span id="s">00</span></div></div><div class="hs" id="flash"></div></section>
+ <section class="sec" id="sp"><div class="sh">Gợi ý hôm nay</div><div class="grid" id="list"></div></section>
+ <footer><b style="color:var(--p)">VND Shop</b><br>© 2026 VND Shop · Mua sắm thả ga, giá tốt mỗi ngày<br>support@vndshop.vn</footer>
+</main>
+
+<nav class="tab">
+ <button class="on" onclick="scrollTo({top:0,behavior:'smooth'})"><svg class="i"><use href="#home"/></svg>Trang chủ</button>
+ <button onclick="document.getElementById('chips').scrollIntoView({behavior:'smooth'})"><svg class="i"><use href="#grid"/></svg>Danh mục</button>
+ <button onclick="drawer(true)"><svg class="i"><use href="#cart"/></svg>Giỏ hàng<b class="cc">0</b></button>
+ <button onclick="openAuth()"><svg class="i"><use href="#user"/></svg><span class="accl">Tài khoản</span></button>
+</nav>
+
+<div class="ov" id="ov" onclick="drawer(false)"></div>
+<aside class="dr" id="dr">
+ <div class="dh">Giỏ hàng của bạn<button onclick="drawer(false)" aria-label="Đóng"><svg class="i s"><use href="#x"/></svg></button></div>
+ <div class="dl" id="dl"></div>
+ <div class="df"><div><span>Tổng cộng</span><b id="tt">0₫</b></div><button class="btn p big" onclick="checkout()">Thanh toán</button></div>
+</aside>
+<div class="md" id="md" onclick="if(event.target===this)closeAuth()"><div class="mb" id="mb"></div></div>
+<div id="toast"></div>
+
+<script>
+const C=[["grid","Tất cả"],["c-phone","Điện thoại"],["c-laptop","Laptop"],["c-shirt","Thời trang"],["c-shoe","Giày dép"],["c-sofa","Nhà cửa"],["c-spark","Làm đẹp"],["c-pad","Gaming"]];
+const ic=n=>C.find(c=>c[1]==n)[0];
+const G=[["#4776e6","#8e54e9"],["#11998e","#38ef7d"],["#ee0979","#ff6a00"],["#f7971e","#ffb347"],["#1fa2ff","#12d8fa"],["#cc2b5e","#753a88"],["#fc4a1a","#f7b733"],["#373b44","#4286f4"]];
+const P=[
+["Điện thoại Galaxy Ultra 256GB","Điện thoại",18990000,24990000,1200],
+["Laptop Gaming RTX 16GB/512GB","Laptop",22490000,27990000,540],
+["Áo thun cotton unisex form rộng","Thời trang",129000,249000,12000],
+["Giày sneaker trắng basic","Giày dép",399000,790000,7800],
+["Ghế sofa mini phòng khách","Nhà cửa",2490000,3990000,310],
+["Son lì lâu trôi bộ 5 màu","Làm đẹp",159000,320000,15000],
+["Tay cầm chơi game không dây","Gaming",590000,890000,2700],
+["Điện thoại Pixel 128GB camera AI","Điện thoại",9990000,13990000,860],
+["Laptop mỏng nhẹ 14 inch OLED","Laptop",16900000,20900000,420],
+["Quần jeans nam ống suông","Thời trang",279000,459000,3200],
+["Giày chạy bộ siêu nhẹ","Giày dép",890000,1590000,2100],
+["Kệ trang trí phòng khách","Nhà cửa",690000,1190000,1900],
+["Kem chống nắng SPF50+","Làm đẹp",219000,380000,9800],
+["Bàn phím cơ RGB hotswap","Gaming",749000,1290000,3900],
+["Balo laptop chống nước","Thời trang",249000,450000,6100],
+["Serum dưỡng sáng da 30ml","Làm đẹp",289000,520000,8400]
+];
+let cat="Tất cả",cart={};
+const fmt=n=>n.toLocaleString("vi-VN")+"₫";
+const svg=(n,c="")=>`<svg class="i ${c}"><use href="#${n}"/></svg>`;
+function card(i,fl){const p=P[i],d=Math.round((1-p[2]/p[3])*100),g=G[i%G.length],s=Math.min(96,35+(i*19)%60);
+ return `<div class="card"><div class="pic" style="background:linear-gradient(145deg,${g[0]},${g[1]})">${svg(ic(p[1]),"l")}<span class="off">-${d}%</span>${i%4==0?'<span class="hot">BÁN CHẠY</span>':''}</div>
+ <div class="inf"><div class="nm">${p[0]}</div><div class="pr">${fmt(p[2])}<s>${fmt(p[3])}</s></div>
+ ${fl?`<div class="bar"><i style="width:${s}%"></i><em>Đã bán ${s}%</em></div>`:`<div class="mt">${svg("star","st")}<span>4.${5+i%5}</span><span>Đã bán ${p[4].toLocaleString("vi-VN")}</span></div>`}
+ <button class="btn p add" onclick="add(${i})">${svg("plus","s")}Thêm vào giỏ</button></div></div>`}
+function render(){
+ const q=document.getElementById("q").value.toLowerCase().trim();
+ document.getElementById("chips").innerHTML=C.map(c=>`<button class="chip ${c[1]==cat?"on":""}" onclick="setCat('${c[1]}')">${svg(c[0],"s")}${c[1]}</button>`).join("");
+ document.getElementById("side").innerHTML="<h3>Danh mục</h3>"+C.map(c=>`<button class="${c[1]==cat?"on":""}" onclick="setCat('${c[1]}')">${svg(c[0])}${c[1]}</button>`).join("");
+ const idx=P.map((_,i)=>i).filter(i=>(cat=="Tất cả"||P[i][1]==cat)&&P[i][0].toLowerCase().includes(q));
+ document.getElementById("list").innerHTML=idx.length?idx.map(i=>card(i,false)).join(""):'<div class="empty">Không tìm thấy sản phẩm phù hợp</div>';
+ document.getElementById("flash").innerHTML=[0,1,2,3,4,5].map(i=>card(i,true)).join("");
+ drawCart();
+}
+function setCat(c){cat=c;render()}
+function add(i){cart[i]=(cart[i]||0)+1;drawCart();toast("Đã thêm vào giỏ hàng")}
+function qty(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];drawCart()}
+function drawCart(){
+ const k=Object.keys(cart);let n=0,t=0;
+ document.getElementById("dl").innerHTML=k.length?k.map(i=>{const p=P[i],g=G[i%G.length];n+=cart[i];t+=cart[i]*p[2];
+  return `<div class="ci"><div class="t" style="background:linear-gradient(145deg,${g[0]},${g[1]})">${svg(ic(p[1]))}</div><div class="d">${p[0]}<b>${fmt(p[2])}</b></div><div class="q"><button onclick="qty(${i},-1)">−</button><span>${cart[i]}</span><button onclick="qty(${i},1)">+</button></div></div>`}).join(""):'<div class="empty" style="padding:50px 10px">Giỏ hàng đang trống</div>';
+ document.querySelectorAll(".cc").forEach(e=>{e.textContent=n;e.style.display=n?"":"none"});
+ document.getElementById("tt").textContent=fmt(t);
+}
+function drawer(o){document.getElementById("dr").classList.toggle("on",o);document.getElementById("ov").classList.toggle("on",o)}
+function checkout(){if(!Object.keys(cart).length)return toast("Giỏ hàng đang trống");cart={};drawCart();drawer(false);toast("Đặt hàng thành công. Cảm ơn bạn!")}
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2000)}
+function tick(){const n=new Date(),e=new Date(n);e.setHours(23,59,59,999);const s=Math.floor((e-n)/1000),z=x=>String(x).padStart(2,"0");
+ h.textContent=z(Math.floor(s/3600));m.textContent=z(Math.floor(s%3600/60));document.getElementById("s").textContent=z(s%60)}
+
+setInterval(tick,1000);tick();render();
+</script>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signInWithPopup,GoogleAuthProvider,sendPasswordResetEmail,updateProfile,linkWithCredential,EmailAuthProvider,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const app=initializeApp({
+ apiKey:"AIzaSyDW3KIA_w_Y46prhIOatpHmR5VqRdmO0Bg",
+ authDomain:"vndshop-7cd60.firebaseapp.com",
+ projectId:"vndshop-7cd60",
+ storageBucket:"vndshop-7cd60.firebasestorage.app",
+ messagingSenderId:"538767510422",
+ appId:"1:538767510422:web:fe4413a13eeae36898abb7",
+ measurementId:"G-L2KZL721TT"
+});
+const auth=getAuth(app);auth.languageCode="vi"; // email đặt lại mật khẩu gửi bằng tiếng Việt
+
+let user=null,mode="login";
+const GLOGO='<svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.600 1.200 9.100 3.600l6.800-6.800C35.800 2.400 30.300 0 24 0 14.600 0 6.500 5.400 2.600 13.200l7.900 6.100C12.400 13.600 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M46.500 24.500c0-1.600-.1-3.100-.4-4.500H24v9h12.700c-.6 3-2.300 5.500-4.800 7.200l7.600 5.900c4.400-4.100 7-10.100 7-17.600z"/><path fill="#FBBC05" d="M10.500 28.700A14.500 14.500 0 0 1 9.500 24c0-1.600.3-3.200.9-4.700l-7.900-6.100A24 24 0 0 0 0 24c0 3.900.9 7.500 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.600-5.900c-2.100 1.400-4.900 2.300-8.300 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>';
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hasPw=u=>u.providerData.some(p=>p.providerId==="password");
+const locked=()=>!!user&&!hasPw(user);
+const nameOf=u=>u.displayName||u.email.split("@")[0];
+const md=()=>document.getElementById("md");
+const EM={
+ "auth/invalid-credential":"Email hoặc mật khẩu không đúng.",
+ "auth/invalid-login-credentials":"Email hoặc mật khẩu không đúng.",
+ "auth/user-not-found":"Email hoặc mật khẩu không đúng.",
+ "auth/wrong-password":"Email hoặc mật khẩu không đúng.",
+ "auth/email-already-in-use":"Email này đã có tài khoản. Hãy đăng nhập, hoặc bấm Quên mật khẩu.",
+ "auth/weak-password":"Mật khẩu quá yếu (tối thiểu 6 ký tự).",
+ "auth/invalid-email":"Email chưa đúng định dạng.",
+ "auth/missing-email":"Vui lòng nhập email.",
+ "auth/too-many-requests":"Bạn thử quá nhiều lần. Vui lòng đợi một lúc rồi thử lại.",
+ "auth/network-request-failed":"Lỗi mạng, vui lòng kiểm tra kết nối.",
+ "auth/popup-closed-by-user":"Bạn đã đóng cửa sổ Google.",
+ "auth/cancelled-popup-request":"",
+ "auth/popup-blocked":"Trình duyệt đã chặn cửa sổ Google. Hãy cho phép popup rồi thử lại.",
+ "auth/unauthorized-domain":"Tên miền này chưa được thêm vào Authorized domains trong Firebase.",
+ "auth/operation-not-allowed":"Phương thức đăng nhập này chưa được bật trong Firebase Console.",
+ "auth/operation-not-supported-in-this-environment":"Hãy mở trang qua http://localhost hoặc tên miền https, không mở trực tiếp bằng file.",
+ "auth/requires-recent-login":"Vui lòng đăng nhập lại để thực hiện thao tác này.",
+ "auth/credential-already-in-use":"Thông tin này đã được dùng cho tài khoản khác.",
+ "auth/provider-already-linked":"Tài khoản đã có mật khẩu."
+};
+const em=e=>EM[e.code]??("Có lỗi xảy ra ("+(e.code||e.message)+").");
+const val=id=>(document.getElementById(id)?.value||"").trim();
+const msg=(t,ok)=>{const r=document.getElementById("ar");if(r){r.textContent=t;r.className="err"+(ok?" ok":"")}};
+
+function updateAcc(){const n=user?nameOf(user).trim().split(" ").pop():"Tài khoản";document.querySelectorAll(".accl").forEach(e=>e.textContent=n)}
+
+function body(){
+ const b=document.getElementById("mb");
+ const X=locked()?"":`<button class="mx" onclick="closeAuth()" aria-label="Đóng"><svg class="i s"><use href="#x"/></svg></button>`;
+ const F=(id,ic,ph,type,ac)=>`<div class="fld"><svg class="i"><use href="#${ic}"/></svg><input id="${id}" type="${type}" placeholder="${ph}" autocomplete="${ac}"></div>`;
+ const BTN=t=>`<button class="btn p big" type="submit">${t}</button>`;
+ const GG=`<div class="or">hoặc</div><button class="gbtn" type="button" onclick="googleLogin()">${GLOGO}Tiếp tục với Google</button>`;
+ if(user&&!hasPw(user)){
+  b.innerHTML=`<h2>Tạo mật khẩu</h2><p class="sub">Xin chào ${esc(nameOf(user))}! Hãy tạo mật khẩu cho <b>${esc(user.email)}</b> để sau này đăng nhập được bằng cả email lẫn Google, và có thể khôi phục khi quên.</p>
+  <form onsubmit="return doSetPw(event)" novalidate style="margin-top:18px">${F("a1","lock","Mật khẩu mới (tối thiểu 6 ký tự)","password","new-password")}${F("a2","lock","Nhập lại mật khẩu","password","new-password")}<div class="err" id="ar"></div>${BTN("Lưu mật khẩu")}</form>
+  <div style="text-align:center;margin-top:14px"><button class="lnk" onclick="logout()">Hủy và đăng xuất</button></div>`;
+ }else if(user){
+  const g=user.providerData.some(p=>p.providerId==="google.com");
+  b.innerHTML=X+`<div class="pf"><div class="av">${esc(nameOf(user).trim()[0]||"V").toUpperCase()}</div><h2>${esc(nameOf(user))}</h2><p class="sub">${esc(user.email)}</p><span class="prov">Đăng nhập bằng email${g?" và Google":""}</span>
+  <button class="btn o big" onclick="resetOwn()"><svg class="i s"><use href="#lock"/></svg>Đổi mật khẩu qua email</button>
+  <button class="btn p big" onclick="logout()"><svg class="i s"><use href="#out"/></svg>Đăng xuất</button></div>`;
+ }else if(mode==="forgot"){
+  b.innerHTML=X+`<h2>Quên mật khẩu?</h2><p class="sub">Nhập email đã đăng ký, chúng tôi sẽ gửi link để bạn đặt lại mật khẩu. Áp dụng cho cả tài khoản tạo bằng Google.</p>
+  <form onsubmit="return doForgot(event)" novalidate style="margin-top:18px">${F("ae","mail","Email","email","email")}<div class="err" id="ar"></div>${BTN("Gửi link đặt lại mật khẩu")}</form>
+  <div style="text-align:center;margin-top:14px"><button class="lnk" onclick="setMode('login')">Quay lại đăng nhập</button></div>`;
+ }else{
+  const reg=mode==="reg";
+  b.innerHTML=X+`<h2>${reg?"Tạo tài khoản":"Chào mừng trở lại"}</h2><p class="sub">${reg?"Đăng ký để nhận voucher 100K cho đơn đầu tiên.":"Đăng nhập để theo dõi đơn hàng và nhận ưu đãi."}</p>
+  <div class="seg"><button class="${reg?"":"on"}" onclick="setMode('login')">Đăng nhập</button><button class="${reg?"on":""}" onclick="setMode('reg')">Đăng ký</button></div>
+  <form onsubmit="return doAuth(event)" novalidate>${reg?F("an","user","Họ và tên","text","name"):""}${F("ae","mail","Email","email","email")}${F("ap","lock",reg?"Mật khẩu (tối thiểu 6 ký tự)":"Mật khẩu","password",reg?"new-password":"current-password")}
+  ${reg?"":`<div style="text-align:right;margin:-2px 0 10px"><button type="button" class="lnk" onclick="setMode('forgot')">Quên mật khẩu?</button></div>`}
+  <div class="err" id="ar"></div>${BTN(reg?"Đăng ký":"Đăng nhập")}</form>${GG}`;
+ }
+}
+const show=()=>{body();md().classList.add("on")};
+window.openAuth=()=>{if(!user&&(mode==="profile"))mode="login";show()};
+window.closeAuth=force=>{if(locked()&&force!==true)return;md().classList.remove("on")};
+window.setMode=m=>{mode=m;body()};
+
+async function go(ev,fn){
+ ev.preventDefault();
+ const b=ev.target.querySelector("[type=submit]"),t=b.textContent;
+ b.disabled=true;b.textContent="Đang xử lý...";msg("");
+ try{await fn()}catch(e){msg(em(e))}
+ b.disabled=false;b.textContent=t;return false;
+}
+
+// Đăng ký / đăng nhập bằng email
+window.doAuth=ev=>go(ev,async()=>{
+ const e=val("ae"),p=document.getElementById("ap").value;
+ if(!e||!p)return msg("Vui lòng nhập đầy đủ thông tin.");
+ if(mode==="reg"){
+  const n=val("an");
+  if(!n)return msg("Vui lòng nhập họ và tên.");
+  if(p.length<6)return msg("Mật khẩu cần tối thiểu 6 ký tự.");
+  const c=await createUserWithEmailAndPassword(auth,e,p);
+  await updateProfile(c.user,{displayName:n});
+  user=auth.currentUser;updateAcc();closeAuth(true);toast("Tạo tài khoản thành công. Xin chào, "+n);
+ }else{
+  const c=await signInWithEmailAndPassword(auth,e,p);
+  closeAuth(true);toast("Xin chào, "+nameOf(c.user));
+ }
+});
+
+// Quên mật khẩu: Firebase gửi link đặt lại qua email
+window.doForgot=ev=>go(ev,async()=>{
+ const e=val("ae");
+ if(!e)return msg("Vui lòng nhập email.");
+ await sendPasswordResetEmail(auth,e);
+ msg("Đã gửi! Nếu email này có tài khoản, bạn sẽ nhận được link đặt lại mật khẩu trong ít phút. Nhớ kiểm tra cả mục Spam.",true);
+});
+
+// Đăng nhập Google; lần đầu bắt buộc tạo mật khẩu
+window.googleLogin=async()=>{
+ try{
+  const pv=new GoogleAuthProvider();pv.setCustomParameters({prompt:"select_account"});
+  const r=await signInWithPopup(auth,pv);
+  user=r.user;updateAcc();
+  if(hasPw(user)){closeAuth(true);toast("Xin chào, "+nameOf(user))}else show();
+ }catch(e){msg(em(e))}
+};
+
+// Tạo mật khẩu cho tài khoản Google (liên kết email/mật khẩu vào cùng tài khoản)
+window.doSetPw=ev=>go(ev,async()=>{
+ const p=document.getElementById("a1").value,q=document.getElementById("a2").value;
+ if(p.length<6)return msg("Mật khẩu cần tối thiểu 6 ký tự.");
+ if(p!==q)return msg("Hai mật khẩu chưa khớp.");
+ const u=auth.currentUser;
+ await linkWithCredential(u,EmailAuthProvider.credential(u.email,p));
+ user=auth.currentUser;updateAcc();closeAuth(true);
+ toast("Đã tạo mật khẩu. Từ nay bạn đăng nhập được bằng email hoặc Google.");
+});
+
+window.resetOwn=async()=>{try{await sendPasswordResetEmail(auth,user.email);toast("Đã gửi link đổi mật khẩu tới "+user.email)}catch(e){toast(em(e))}};
+window.logout=async()=>{await signOut(auth);user=null;mode="login";updateAcc();closeAuth(true);toast("Đã đăng xuất")};
+
+// Giữ trạng thái đăng nhập; tài khoản Google chưa có mật khẩu sẽ luôn bị yêu cầu tạo
+onAuthStateChanged(auth,u=>{user=u;updateAcc();if(u&&!hasPw(u))show()});
+</script>
+</body>
+</html>
