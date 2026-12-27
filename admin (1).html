@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>VNDSHOP admin</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;background:#f3f4f6;color:#1f2a40;margin:0 auto;max-width:640px;padding:12px}
+h1,h2{color:#e53238}
+section{background:#fff;border-radius:14px;padding:14px;margin-bottom:14px}
+input,button,select{font:inherit;width:100%;padding:11px;margin-top:8px;border-radius:10px;border:1px solid #ddd}
+button{background:#e53238;color:#fff;border:0;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #eee;padding:6px 0}
+.row button{width:auto;margin:0}
+#msgs{max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+#msgs div{padding:8px 12px;border-radius:12px;background:#f3f4f6;align-self:flex-start;max-width:80%;overflow-wrap:anywhere}
+#msgs .mine{align-self:flex-end;background:#e53238;color:#fff}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h1>VNDSHOP admin</h1>
+<section id="gate">
+  <form id="login">
+    <input id="email" type="email" placeholder="Email" required>
+    <input id="pass" type="password" placeholder="Mật khẩu" required>
+    <button>Đăng nhập</button>
+  </form>
+  <button id="gg" type="button">Đăng nhập Google</button>
+  <p id="note" role="status"></p>
+  <button id="out" type="button" hidden>Đăng xuất</button>
+</section>
+<main id="panel" hidden>
+  <section>
+    <h2>Kho acc</h2>
+    <select id="pick" aria-label="Chọn túi"></select>
+    <form id="acc">
+      <input id="user" placeholder="Tài khoản game" required autocomplete="off">
+      <input id="pw" placeholder="Mật khẩu game" required autocomplete="off">
+      <button>Thêm acc</button>
+    </form>
+    <div id="accs"></div>
+  </section>
+  <section>
+    <h2>Tạo túi mù</h2>
+    <form id="add">
+      <input id="name" placeholder="Tên túi" maxlength="60" required>
+      <input id="price" type="number" min="1" placeholder="Giá (nghìn đồng)" required>
+      <input id="image" placeholder="Ảnh, ví dụ Image/tuimu/tuimu499k.png">
+      <button>Tạo túi</button>
+    </form>
+    <div id="bags"></div>
+  </section>
+  <section>
+    <h2>Tin nhắn khách</h2>
+    <div id="chats"></div>
+    <div id="thread" hidden>
+      <h3 id="who"></h3>
+      <div id="msgs"></div>
+      <form id="send"><input id="text" maxlength="500" placeholder="Trả lời" required><button>Gửi</button></form>
+    </div>
+  </section>
+  <button id="out2" type="button">Đăng xuất</button>
+</main>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut }
+  from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import { getFirestore, collection, doc, getDoc, addDoc, deleteDoc, writeBatch, onSnapshot, query, orderBy, serverTimestamp }
+  from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+const app = initializeApp({
+  apiKey: "AIzaSyBfIr7uqyVlniR7EsDXMn-feqOJmozQkOc",
+  authDomain: "vndshop-6fdc3.firebaseapp.com",
+  projectId: "vndshop-6fdc3",
+  appId: "1:594212775883:web:52a043cafaf07f9484b84e"
+});
+const fb = getAuth(app), db = getFirestore(app);
+const $ = id => document.getElementById(id);
+const el = (tag, text = '') => Object.assign(document.createElement(tag), { textContent: text });
+let stops = [], stopThread = null, chatId = null;
+const DEFAULTS = [9, 19, 49, 99, 199].map(p => ({ id: String(p), name: `Túi Mù Blox Fruits ${p}K` }));
+let extra = [], accs = [];
+const bagName = id => DEFAULTS.concat(extra).find(b => b.id === id)?.name;
+function fillPick() {
+  const old = $('pick').value;
+  $('pick').replaceChildren(...DEFAULTS.concat(extra).map(b => Object.assign(el('option', b.name), { value: b.id })));
+  if (bagName(old)) $('pick').value = old;
+  drawAccs();
+}
+function drawAccs() {
+  const mine = accs.filter(a => a.bag === $('pick').value).sort((a, b) => a.no - b.no);
+  $('accs').replaceChildren(...(mine.length ? mine.map(a => {
+    const row = el('div'), key = `${a.bag}_${a.no}`;
+    row.className = 'row';
+    row.append(el('span', `Số ${a.no}: ${a.sold ? 'đã giao' : 'còn'}`));
+    if (!a.sold) {
+      const give = el('button', 'Giao'), del = el('button', 'Xoá');
+      give.onclick = () => giveAcc(a, key);
+      del.onclick = () => {
+        if (!confirm(`Xoá acc số ${a.no}?`)) return;
+        const batch = writeBatch(db);
+        batch.delete(doc(db, 'accounts', key));
+        batch.delete(doc(db, 'secrets', key));
+        batch.commit().catch(fail);
+      };
+      row.append(give, del);
+    }
+    return row;
+  }) : [el('p', 'Chưa có acc nào.')]));
+}
+function giveAcc(a, key) {
+  if (!chatId) return alert('Mở tin nhắn của khách trước, rồi bấm Giao.');
+  if (!confirm(`Giao acc số ${a.no} cho ${$('who').textContent}?`)) return;
+  const batch = writeBatch(db);
+  batch.update(doc(db, 'secrets', key), { buyer: chatId });
+  batch.update(doc(db, 'accounts', key), { sold: true });
+  batch.set(doc(collection(db, 'chats', chatId, 'messages')), { from: fb.currentUser.uid,
+    text: `Shop đã giao acc số ${a.no}, xem ở mục Acc đã mua.`, at: serverTimestamp() });
+  batch.commit().catch(fail);
+}
+$('pick').onchange = drawAccs;
+$('acc').onsubmit = async e => {
+  e.preventDefault();
+  const bag = $('pick').value;
+  const no = Math.max(0, ...accs.filter(a => a.bag === bag).map(a => a.no)) + 1;
+  const batch = writeBatch(db), key = `${bag}_${no}`;
+  batch.set(doc(db, 'accounts', key), { bag, no, sold: false });
+  batch.set(doc(db, 'secrets', key), { user: $('user').value.trim(), pass: $('pw').value,
+    label: `${bagName(bag)}, số ${no}`, buyer: null });
+  try { await batch.commit(); $('acc').reset(); } catch { fail(); }
+};
+const fail = () => alert('Không thực hiện được. Kiểm tra Firestore Rules.');
+
+$('login').onsubmit = e => {
+  e.preventDefault();
+  signInWithEmailAndPassword(fb, $('email').value, $('pass').value)
+    .catch(() => $('note').textContent = 'Sai email hoặc mật khẩu.');
+};
+$('gg').onclick = () => signInWithPopup(fb, new GoogleAuthProvider())
+  .catch(() => $('note').textContent = 'Đăng nhập Google chưa được.');
+$('out').onclick = $('out2').onclick = () => signOut(fb);
+
+onAuthStateChanged(fb, async user => {
+  stops.forEach(stop => stop());
+  stopThread?.();
+  stops = []; chatId = null;
+  $('panel').hidden = $('thread').hidden = true;
+  $('gate').hidden = false;
+  $('login').hidden = $('gg').hidden = !!user;
+  $('out').hidden = !user;
+  $('note').textContent = '';
+  $('bags').replaceChildren(); $('chats').replaceChildren(); $('msgs').replaceChildren();
+  if (!user) return;
+  let admin = false;
+  try { admin = (await getDoc(doc(db, 'roles', user.uid))).data()?.role === 'admin'; } catch {}
+  if (fb.currentUser?.uid !== user.uid) return;
+  if (!admin) return $('note').textContent = `Tài khoản này không có quyền admin. UID: ${user.uid}`;
+  $('gate').hidden = true;
+  $('panel').hidden = false;
+  fillPick();
+  stops.push(onSnapshot(collection(db, 'accounts'), snap => { accs = snap.docs.map(d => d.data()); drawAccs(); }, fail));
+  stops.push(onSnapshot(collection(db, 'bags'), snap => { extra = snap.docs.map(d => ({ id: d.id, name: d.data().name })); fillPick(); $('bags').replaceChildren(...snap.docs.map(d => {
+    const row = el('div'), del = el('button', 'Xoá');
+    row.className = 'row';
+    del.onclick = () => confirm('Xoá túi này?') && deleteDoc(d.ref).catch(fail);
+    row.append(el('span', `${d.data().name}: ${d.data().price}k`), del);
+    return row;
+  })); }, fail));
+  stops.push(onSnapshot(query(collection(db, 'chats'), orderBy('updatedAt', 'desc')), snap =>
+    $('chats').replaceChildren(...snap.docs.map(d => {
+      const row = el('div'), open = el('button', 'Mở');
+      row.className = 'row';
+      open.onclick = () => openThread(d.id, d.data().name);
+      row.append(el('span', `${d.data().name}: ${d.data().last}`), open);
+      return row;
+    })), fail));
+});
+function openThread(id, name) {
+  stopThread?.();
+  chatId = id;
+  $('thread').hidden = false;
+  $('who').textContent = name;
+  stopThread = onSnapshot(query(collection(db, 'chats', id, 'messages'), orderBy('at')), snap => {
+    $('msgs').replaceChildren(...snap.docs.map(d => {
+      const m = el('div', d.data().text);
+      if (d.data().from !== id) m.className = 'mine';
+      return m;
+    }));
+    $('msgs').scrollTop = $('msgs').scrollHeight;
+  }, fail);
+}
+$('add').onsubmit = async e => {
+  e.preventDefault();
+  try {
+    await addDoc(collection(db, 'bags'), {
+      name: $('name').value.trim(), price: +$('price').value,
+      image: $('image').value.trim()
+    });
+    $('add').reset();
+  } catch { fail(); }
+};
+$('send').onsubmit = async e => {
+  e.preventDefault();
+  const text = $('text').value.trim();
+  if (!text || !chatId) return;
+  try {
+    await addDoc(collection(db, 'chats', chatId, 'messages'), { from: fb.currentUser.uid, text, at: serverTimestamp() });
+    $('text').value = '';
+  } catch { fail(); }
+};
+</script>
+</body>
+</html>
